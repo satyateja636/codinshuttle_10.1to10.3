@@ -1,6 +1,7 @@
 package com.codingshuttle.aopApp.services.Impl;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.codingshuttle.aopApp.services.ShipmentService;
 
@@ -22,6 +23,7 @@ public class ShipmentServiceImpl implements ShipmentService{
 	}
 
 	@Override
+	@Transactional
 	public String tracePackage(Long orderId) {
 		try {
 			log.info("Tracking the order");
